@@ -11,6 +11,14 @@ export interface ApiRequest {
   frequency_penalty?: number;
   presence_penalty?: number;
   stream?: boolean;
+  /**
+   * Chat completions only. When true, the models' answers are cross-checked by
+   * Alle-AI Verify and a hash-only receipt is written to Celo mainnet. The
+   * response gains an `anchor` block (see `CeloAnchor`). Adds roughly 10-20s.
+   * Not charged. Never fails the completion: on any problem `anchor.status`
+   * is "failed", "skipped" or "disabled".
+   */
+  anchor_on_celo?: boolean;
   model_specific_params?: Record<string, ModelSpecificParams>;
   tools?: Record<string, any>[];
   request_log_id?: string;
@@ -18,6 +26,25 @@ export interface ApiRequest {
     tool_call_id: string;
     content: string;
   };
+}
+
+/** The `anchor` block returned by chat completions when `anchor_on_celo` is true. */
+export interface CeloAnchor {
+  status: "anchored" | "verified_not_anchored" | "failed" | "skipped" | "disabled";
+  /** How far the checking models agreed: AGREE, SPLIT or DISAGREE. */
+  verdict?: "AGREE" | "SPLIT" | "DISAGREE";
+  /** Agreement score from 0 to 10000 (basis points). */
+  agreement_bps?: number;
+  model_count?: number;
+  claim_hash?: string;
+  result_hash?: string;
+  network?: string;
+  attestation_id?: number;
+  tx_hash?: string;
+  /** Link to the transaction on Celoscan. */
+  explorer_url?: string;
+  registry?: string;
+  detail?: string;
 }
 
 interface Message {

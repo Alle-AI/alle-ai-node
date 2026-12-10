@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## [Unreleased]
+
+### Added
+- Chat `anchor_on_celo` on completions: cross-checks the answers with Alle-AI Verify and returns a Celo receipt in `anchor` (type `CeloAnchor`). Server-side availability is rolled out separately; until then `anchor.status` is `"disabled"`.
+
+---
+
 ## [2.1.0] - 2026-08-17
 
 ### Added
